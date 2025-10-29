@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - L2GAE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-styles.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="img/Logo.png" alt="L2GAE Logo" class="sidebar-logo">
+                <h3>Panel Admin</h3>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="menu-item" data-section="content">
+                    <i class="fas fa-edit"></i>
+                    <span>Gestión de Eventos</span>
+                </li>
+                <li class="menu-item" data-section="streamers">
+                    <i class="fas fa-users"></i>
+                    <span>Streamers</span>
+                </li>
+                <li class="menu-item" data-section="info-cards">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Tarjetas de Información</span>
+                </li>
+                <li class="menu-item" data-section="downloads">
+                    <i class="fas fa-download"></i>
+                    <span>Descargas</span>
+                </li>
+                <li class="menu-item" data-section="donations">
+                    <i class="fas fa-donate"></i>
+                    <span>Donaciones</span>
+                </li>
+                <li class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="admin-info">
+                        <span>Bienvenido, <strong id="adminName">Administrador</strong></span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Sections -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,234</h3>
+                                <p>Visitas Hoy</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>89</h3>
+                                <p>Descargas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-donate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>$2,450</h3>
+                                <p>Donaciones</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>156</h3>
+                                <p>Usuarios Activos</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Estadísticas de Tráfico</h3>
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Content Management Section -->
+                <section id="content-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Gestión de Contenido</h2>
+                    </div>
+                    
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <h3>Eventos</h3>
+                            <p>Gestiona los eventos del servidor y notificaciones especiales</p>
+                            <div class="card-actions">
+                                <button class="btn-edit" onclick="editContent('events')">
+                                    <i class="fas fa-plus"></i>
+                                    Agregar Evento
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Events List -->
+                    <div class="events-list-container">
+                        <h3>Eventos Creados</h3>
+                        <div class="events-list" id="eventsList">
+                            <div class="loading-events">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando eventos...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Streamers Section -->
+                <section id="streamers-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Gestión de Streamers</h2>
+                        <button class="btn-primary" onclick="addStreamer()">
+                            <i class="fas fa-plus"></i>
+                            Agregar Streamer
+                        </button>
+                    </div>
+                    
+                    <!-- Streamers List -->
+                    <div class="streamers-list-container">
+                        <div class="streamers-list" id="streamersList">
+                            <div class="loading-streamers">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando streamers...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Downloads Section -->
+                <section id="downloads-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Gestión de Descargas</h2>
+                        <button class="btn-primary" onclick="addDownload()">
+                            <i class="fas fa-plus"></i>
+                            Agregar Descarga
+                        </button>
+                    </div>
+                    
+                    <div class="downloads-list-container">
+                        <div class="downloads-list" id="downloadsList">
+                            <div class="loading-downloads">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando descargas...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Information Cards Management Section -->
+                <section id="info-cards-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Gestión de Tarjetas de Información</h2>
+                        <button class="btn-primary" onclick="addInfoCard()">
+                            <i class="fas fa-plus"></i>
+                            Agregar Tarjeta
+                        </button>
+                        <button class="btn-secondary" onclick="testReloadInfoCards()" style="margin-left: 10px;">
+                            <i class="fas fa-sync"></i>
+                            Recargar Index
+                        </button>
+                        <button class="btn-secondary" onclick="manualReloadInfoCards()" style="margin-left: 10px; background: orange;">
+                            <i class="fas fa-refresh"></i>
+                            Forzar Recarga
+                        </button>
+                    </div>
+                    
+                    <!-- Information Cards List -->
+                    <div class="info-cards-list-container">
+                        <div class="info-cards-list" id="infoCardsList">
+                            <div class="loading-info-cards">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando tarjetas de información...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Donations Section -->
+                <section id="donations-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Gestión de Donaciones</h2>
+                    </div>
+                    
+                    <div class="donations-content">
+                        <div class="donation-stats">
+                            <div class="stat-item">
+                                <h3>Total Recaudado</h3>
+                                <p class="amount">$2,450.00</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>Donaciones Este Mes</h3>
+                                <p class="amount">$890.00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="donation-tables">
+                            <h3>Tablas de Conversión</h3>
+                            <button class="btn-edit" onclick="editDonationTables()">
+                                <i class="fas fa-edit"></i>
+                                Editar Tablas
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Configuración del Sistema</h2>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>Configuración General</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label for="siteTitle">Título del Sitio</label>
+                                    <input type="text" id="siteTitle" value="L2GAE">
+                                </div>
+                                <div class="form-group">
+                                    <label for="siteDescription">Descripción</label>
+                                    <textarea id="siteDescription" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Guardar Cambios</button>
+                            </form>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3>Configuración de Seguridad</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label for="adminPassword">Cambiar Contraseña</label>
+                                    <input type="password" id="adminPassword" placeholder="Nueva contraseña">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirmar Contraseña</label>
+                                    <input type="password" id="confirmPassword" placeholder="Confirmar contraseña">
+                                </div>
+                                <button type="submit" class="btn-primary">Cambiar Contraseña</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modals -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Editar Contenido</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load Supabase first -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/admin-dashboard.js"></script>
+    <script type="module" src="js/info-cards-loader.js"></script>
+    <script src="js/logout-simple.js"></script>
+</body>
+</html>

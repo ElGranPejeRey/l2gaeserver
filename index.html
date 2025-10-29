@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>L2GAE - Servidor Lineage 2 Interlude</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Audio Background Music -->
+    <audio id="backgroundMusic">
+        <source src="music/dion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="welcome-modal">
+        <div class="welcome-modal-content">
+            <div class="welcome-logo">
+                <img src="img/Logo.png" alt="L2GAE Logo" class="welcome-logo-img">
+            </div>
+            <div class="welcome-text">
+                <h1 class="welcome-title">¡Bienvenido a L2GAE!</h1>
+                <p class="welcome-subtitle">Servidor Lineage 2 Interlude</p>
+                <p class="welcome-description">Experimenta la aventura épica de Lineage 2 en nuestro servidor con rates balanceados y una comunidad activa.</p>
+            </div>
+            <button id="enterButton" class="enter-button">
+                <i class="fas fa-play"></i>
+                Ingresar
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content (hidden initially) -->
+    <div id="mainContent" class="main-content-hidden">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="img/Logo.png" alt="L2GAE Logo" class="logo-img">
+            </div>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-es="Inicio" data-en="Home" data-pt="Início">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#streamer" class="nav-link" data-es="Streamer" data-en="Streamer"
+                            data-pt="Streamer">Streamer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#eventos" class="nav-link" data-es="Eventos" data-en="Events"
+                            data-pt="Eventos">Eventos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#informacion" class="nav-link" data-es="Información" data-en="Information"
+                            data-pt="Informação">Información</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#descargas" class="nav-link" data-es="Descargas" data-en="Downloads"
+                            data-pt="Downloads">Descargas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#donaciones" class="nav-link" data-es="Donaciones" data-en="Donations"
+                            data-pt="Doações">Donaciones</a>
+                    </li>
+                </ul>
+                
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="es">
+                        <i class="fas fa-flag"></i> ES
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <i class="fas fa-flag"></i> EN
+                    </button>
+                    <button class="lang-btn" data-lang="pt">
+                        <i class="fas fa-flag"></i> PT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="particles"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line1" data-es="Bienvenido a" data-en="Welcome to"
+                        data-pt="Bem-vindo ao">Bienvenido a</span>
+                    <div class="hero-logo">
+                        <img src="img/Logo.png" alt="L2GAE Logo" class="hero-logo-img">
+                    </div>
+                    <span class="title-line3" data-es="Servidor Lineage 2 Interlude"
+                        data-en="Lineage 2 Interlude Server" data-pt="Servidor Lineage 2 Interlude">Servidor Lineage 2
+                        Interlude</span>
+                </h1>
+                <p class="hero-description"
+                    data-es="Experimenta la aventura épica de Lineage 2 en nuestro servidor Interlude con rates balanceados y una comunidad activa."
+                    data-en="Experience the epic adventure of Lineage 2 on our Interlude server with balanced rates and an active community."
+                    data-pt="Experimente a aventura épica do Lineage 2 em nosso servidor Interlude com rates balanceados e uma comunidade ativa.">
+                    Experimenta la aventura épica de Lineage 2 en nuestro servidor Interlude con rates balanceados y una
+                    comunidad activa.
+                </p>
+                <div class="hero-buttons">
+                    <a class="btn-primary text-decoration-none data-es="Jugar Ahora" data-en="Play Now" href="#descargas" data-pt="Jogar Agora">Jugar
+                        Ahora</a>
+                    <a class="btn-secondary text-decoration-none data-es="Ver Trailer" href="https://www.youtube.com/@l2GaE" data-en="Watch Trailer" href="https://www.youtube.com/@l2GaE" target="_blank" data-pt="Ver Trailer"
+                        data-pt="Ver Trailer">Ver Trailer</a>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">
+                        <span class="stat-24">24</span>
+                        <span class="stat-slash">/</span>
+                        <span class="stat-7">7</span>
+                    </div>
+                    <div class="stat-label" data-es="Servidor Activo" data-en="Active Server" data-pt="Servidor Ativo">
+                        Servidor Activo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">x10</div>
+                    <div class="stat-label" data-es="Rate de Exp" data-en="Exp Rate" data-pt="Taxa de Exp">Rate de Exp
+                </div>
+                </div>
+            </div>
+        </div>
+        
+    </header>
+
+    <!-- Main Content Sections -->
+    <main>
+        <!-- Streamer Section -->
+        <section id="streamer" class="section streamer-section">
+            <div class="container">
+                <h2 class="section-title" data-es="Streamers en Vivo" data-en="Live Streamers"
+                    data-pt="Streamers ao Vivo">Streamers en Vivo</h2>
+                
+                <div class="streamer-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="streamersGrid">
+                            <!-- Los streamers se cargarán dinámicamente aquí -->
+                            <div class="streamer-card loading">
+                                <div class="streamer-icon">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                                <h3>Cargando streamers...</h3>
+                                <p>Por favor espera mientras cargamos los streamers en vivo.</p>
+                            </div>
+                        </div>
+                        <button class="carousel-btn prev" data-carousel="streamer" data-direction="-1" onclick="window.StreamerCarousel.prevSlide()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" data-carousel="streamer" data-direction="1" onclick="window.StreamerCarousel.nextSlide()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="carousel-dots" id="streamerCarouselDots">
+                        <!-- Los dots se cargarán dinámicamente aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="eventos" class="section events-section">
+            <div class="container">
+                <h2 class="section-title" data-es="Eventos del Servidor" data-en="Server Events" data-pt="Eventos do Servidor">Eventos del Servidor</h2>
+                <div class="events-grid" id="eventsGrid">
+                    <!-- Los eventos se cargarán dinámicamente aquí -->
+                    <div class="event-card loading">
+                        <div class="event-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Cargando eventos...</h3>
+                        <p>Por favor espera mientras cargamos los eventos del servidor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Section -->
+        <section id="informacion" class="section info-section">
+            <div class="container">
+                <h2 class="section-title" data-es="Información del Servidor" data-en="Server Information"
+                    data-pt="Informações do Servidor">Información del Servidor</h2>
+                <div class="info-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track">
+                            <div class="info-card active">
+                        <div class="info-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                                <h3 data-es="Configuración del Servidor" data-en="Server Configuration"
+                                    data-pt="Configuração do Servidor">Configuración del Servidor</h3>
+                                <ul>
+                                    <li data-es="Crónica: Interludio" data-en="Chronicle: Interlude"
+                                        data-pt="Crônica: Interlúdio">Crónica: Interludio</li>
+                                    <li data-es="EXP / SP / Adena: x10" data-en="EXP / SP / Adena: x10"
+                                        data-pt="EXP / SP / Adena: x10">EXP / SP / Adena: x10</li>
+                                    <li data-es="Nivel inicial: 1" data-en="Starting level: 1"
+                                        data-pt="Nível inicial: 1">Nivel inicial: 1</li>
+                                    <li data-es="Dificultad: Difícil" data-en="Difficulty: Hard"
+                                        data-pt="Dificuldade: Difícil">Dificultad: Difícil</li>
+                                    <li data-es="Granja automática: NO" data-en="Auto farm: NO"
+                                        data-pt="Fazenda automática: NÃO">Granja automática: NO</li>
+                                    <li data-es="Duración del beneficio: 1 hora" data-en="Buff duration: 1 hour"
+                                        data-pt="Duração do benefício: 1 hora">Duración del beneficio: 1 hora</li>
+                                    <li data-es="Ranuras de mejora: 24 + 4 (Inspiración divina gratuita)"
+                                        data-en="Enhancement slots: 24 + 4 (Free divine inspiration)"
+                                        data-pt="Slots de melhoria: 24 + 4 (Inspiração divina gratuita)">Ranuras de
+                                        mejora: 24 + 4 (Inspiración divina gratuita)</li>
+                                    <li data-es="Nobleza: Misión minorista o (DC)"
+                                        data-en="Nobility: Retail quest or (DC)"
+                                        data-pt="Nobreza: Missão varejista ou (DC)">Nobleza: Misión minorista o (DC)
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <h3 data-es="Estado Premium" data-en="Premium Status" data-pt="Status Premium">Estado
+                                    Premium</h3>
+                                <ul>
+                                    <li data-es="1,5x caída" data-en="1.5x drop" data-pt="1,5x drop">1,5x caída</li>
+                                    <li data-es="1,5x Adena" data-en="1.5x Adena" data-pt="1,5x Adena">1,5x Adena</li>
+                                    <li data-es="1,5x EXP / SP" data-en="1.5x EXP / SP" data-pt="1,5x EXP / SP">1,5x EXP
+                                        / SP</li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <h3 data-es="Encantamiento y Aumentos" data-en="Enchantment and Augments"
+                                    data-pt="Encantamento e Aumentos">Encantamiento y Aumentos</h3>
+                                <ul>
+                                    <li data-es="Encantamiento seguro: +3" data-en="Safe enchantment: +3"
+                                        data-pt="Encantamento seguro: +3">Encantamiento seguro: +3</li>
+                                    <li data-es="Encantamiento máximo de arma/armadura: +20"
+                                        data-en="Max weapon/armor enchantment: +20"
+                                        data-pt="Encantamento máximo de arma/armadura: +20">Encantamiento máximo de
+                                        arma/armadura: +20</li>
+                                    <li data-es="Blessed Scroll: 3% mas, si falla, vuelve al + 3"
+                                        data-en="Blessed Scroll: 3% more, if fails, returns to +3"
+                                        data-pt="Blessed Scroll: 3% mais, se falhar, volta ao +3">Blessed Scroll: 3%
+                                        mas, si falla, vuelve al + 3</li>
+                                    <li data-es="Blessed Scroll GAE : 3% mas Que el Blessed normal, si falla, vuelve al + 4"
+                                        data-en="Blessed Scroll GAE: 3% more than normal Blessed, if fails, returns to +4"
+                                        data-pt="Blessed Scroll GAE: 3% mais que o Blessed normal, se falhar, volta ao +4">
+                                        Blessed Scroll GAE : 3% mas Que el Blessed normal, si falla, vuelve al + 4</li>
+                                    <li data-es="Probabilidad de aumento: 5%" data-en="Augment probability: 5%"
+                                        data-pt="Probabilidade de aumento: 5%">Probabilidad de aumento: 5%</li>
+                                    <li data-es="Aumentos máximos: 1 pasivo o 1 activo (sin juntas)"
+                                        data-en="Max augments: 1 passive or 1 active (no combined)"
+                                        data-pt="Aumentos máximos: 1 passivo ou 1 ativo (sem juntas)">Aumentos máximos:
+                                        1 pasivo o 1 activo (sin juntas)</li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 data-es="Equipamientos" data-en="Equipment" data-pt="Equipamentos">Equipamientos
+                                </h3>
+                                <ul>
+                                    <li data-es="Grado C: ADENA" data-en="Grade C: ADENA" data-pt="Grau C: ADENA">Grado
+                                        C: ADENA</li>
+                                    <li data-es="(AS) Grado: Artesano o DC" data-en="(AS) Grade: Artisan or DC"
+                                        data-pt="(AS) Grau: Artesão ou DC">(AS) Grado: Artesano o DC</li>
+                                    <li data-es="Joyas de jefe: Cultivables en DC" data-en="Boss jewels: Farmable in DC"
+                                        data-pt="Joias de chefe: Cultiváveis em DC">Joyas de jefe: Cultivables en DC
+                                    </li>
+                                    <li data-es="Tatuajes: C grado MAX, SON Skines los Tatoo"
+                                        data-en="Tattoos: C grade MAX, SON Skins the Tattoo"
+                                        data-pt="Tatuagens: C grau MAX, SON Skins a Tatuagem">Tatuajes: C grado MAX, SON
+                                        Skines los Tatoo</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                                <h3 data-es="Sistema de clanes y límites" data-en="Clan system and limits"
+                                    data-pt="Sistema de clãs e limites">Sistema de clanes y límites</h3>
+                                <ul>
+                                    <li data-es="Máximo de miembros del clan: 40" data-en="Maximum clan members: 40"
+                                        data-pt="Máximo de membros do clã: 40">Máximo de miembros del clan: 40</li>
+                                    <li data-es="Límite de jefes de incursión: 2 grupos por clan/aliado"
+                                        data-en="Raid boss limit: 2 groups per clan/ally"
+                                        data-pt="Limite de chefes de incursão: 2 grupos por clã/aliado">Límite de jefes
+                                        de incursión: 2 grupos por clan/aliado</li>
+                                    <li data-es="Límite de jefes épicos: 2 grupos por clan/aliado"
+                                        data-en="Epic boss limit: 2 groups per clan/ally"
+                                        data-pt="Limite de chefes épicos: 2 grupos por clã/aliado">Límite de jefes
+                                        épicos: 2 grupos por clan/aliado</li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h3 data-es="Gerente de Olimpiadas" data-en="Olympiad Manager"
+                                    data-pt="Gerente de Olimpíadas">Gerente de Olimpiadas</h3>
+                                <ul>
+                                    <li data-es="Hora: 18:00 – 00:00 GMT-3" data-en="Time: 18:00 – 00:00 GMT-3"
+                                        data-pt="Hora: 18:00 – 00:00 GMT-3">Hora: 18:00 – 00:00 GMT-3</li>
+                                    <li data-es="Encantamiento máximo: +10" data-en="Maximum enchantment: +10"
+                                        data-pt="Encantamento máximo: +10">Encantamiento máximo: +10</li>
+                                    <li data-es="Artículos personalizados: permitidos" data-en="Custom items: allowed"
+                                        data-pt="Itens personalizados: permitidos">Artículos personalizados: permitidos
+                                    </li>
+                                    <li data-es="Ciclo: 14 días" data-en="Cycle: 14 days" data-pt="Ciclo: 14 dias">
+                                        Ciclo: 14 días</li>
+                                    <li data-es="Joyas del jefe: Permitidas" data-en="Boss jewels: Allowed"
+                                        data-pt="Joias do chefe: Permitidas">Joyas del jefe: Permitidas</li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <h3 data-es="Eventos" data-en="Events" data-pt="Eventos">Eventos</h3>
+                                <ul>
+                                    <li data-es="Equipo contra equipo" data-en="Team vs team"
+                                        data-pt="Equipe contra equipe">Equipo contra equipo</li>
+                                    <li data-es="cada team en un mapa distinto" data-en="each team on a different map"
+                                        data-pt="cada equipe em um mapa diferente">cada team en un mapa distinto</li>
+                                    <li data-es="8 mapas de eventos en total" data-en="8 event maps in total"
+                                        data-pt="8 mapas de eventos no total">8 mapas de eventos en total</li>
+                                    <li data-es="cada 1 hora" data-en="every 1 hour" data-pt="a cada 1 hora">cada 1 hora
+                                    </li>
+                                    <li data-es="Los mejores PvP ganan 1 Piedra de Piel"
+                                        data-en="Best PvP players win 1 Skin Stone"
+                                        data-pt="Os melhores PvP ganham 1 Pedra de Pele">Los mejores PvP ganan 1 Piedra
+                                        de Piel</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 data-es="Seguridad" data-en="Security" data-pt="Segurança">Seguridad</h3>
+                        <ul>
+                                    <li data-es="Límite de clientes: 2 por PC" data-en="Client limit: 2 per PC"
+                                        data-pt="Limite de clientes: 2 por PC">Límite de clientes: 2 por PC</li>
+                                    <li data-es="Protección DDoS" data-en="DDoS Protection" data-pt="Proteção DDoS">
+                                        Protección DDoS</li>
+                                </ul>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <h3 data-es="Donar Tienda" data-en="Donation Shop" data-pt="Loja de Doações">Donar
+                                    Tienda</h3>
+                                <ul>
+                                    <li data-es="Piedras de piel" data-en="Skin stones" data-pt="Pedras de pele">Piedras
+                                        de piel</li>
+                                    <li data-es="elevar a mismo nivel" data-en="level up to same level"
+                                        data-pt="elevar ao mesmo nível">elevar a mismo nivel</li>
+                                    <li data-es="0 karma" data-en="0 karma" data-pt="0 karma">0 karma</li>
+                                    <li data-es="cambiar Nombre" data-en="change Name" data-pt="mudar Nome">cambiar
+                                        Nombre</li>
+                                    <li data-es="Colores de Nombre y títulos" data-en="Name and title Colors"
+                                        data-pt="Cores de Nome e títulos">Colores de Nombre y títulos</li>
+                                    <li data-es="Nobles" data-en="Nobles" data-pt="Nobres">Nobres</li>
+                                    <li data-es="Arma y armadura (AYS)" data-en="Weapon and armor (AYS)"
+                                        data-pt="Arma e armadura (AYS)">Arma y armadura (AYS)</li>
+                        </ul>
+                            </div>
+                        </div>
+                        <button class="carousel-btn prev" data-carousel="info" data-direction="-1">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" data-carousel="info" data-direction="1">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="window.currentInfoSlide && window.currentInfoSlide(1)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(2)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(3)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(4)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(5)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(6)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(7)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(8)"></span>
+                        <span class="dot" onclick="window.currentInfoSlide && window.currentInfoSlide(9)"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Downloads Section -->
+        <section id="descargas" class="section downloads-section">
+            <div class="container">
+                <h2 class="section-title" data-es="Descargas" data-en="Downloads" data-pt="Downloads">Descargas</h2>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3 data-es="Cliente del Juego (opcion 1)" data-en="Game Client (option 1)"
+                            data-pt="Cliente do Jogo (opção 1)">Cliente del Juego (opcion 1)</h3>
+                        <p data-es="Descarga el cliente completo de L2 Interlude"
+                            data-en="Download the complete L2 Interlude client"
+                            data-pt="Baixe o cliente completo do L2 Interlude">Descarga el cliente completo de L2
+                            Interlude</p>
+                        <a href="https://drive.google.com/file/d/1yEQZ9eoTl-YixE-SDi7eHVktDEfUc05e/view?fbclid=PAdGRleANNI6JleHRuA2FlbQIxMQABp477HNzTeaZcdTLxowvLx1rS8JxMzKRtfWECmHIapvRBG9FyEbm4LQkwFVmA_aem_On-m_LgCSfj82CgN2IdxYw"
+                            target="_blank" class="btn-download">Descargar</a>
+                    </div>
+                    <div class="download-card">
+                        <div class="download-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3 data-es="Cliente del Juego (opcion 2)" data-en="Game Client (option 2)"
+                            data-pt="Cliente do Jogo (opção 2)">Cliente del Juego (opcion 2)</h3>
+                        <p data-es="Descarga el cliente completo de L2 Interlude"
+                            data-en="Download the complete L2 Interlude client"
+                            data-pt="Baixe o cliente completo do L2 Interlude">Descarga el cliente completo de L2
+                            Interlude</p>
+                        <a href="https://drive.google.com/file/d/1Dr6_XrF6JejZ-whBA8-XK0CzfnBAsquT/view" target="_blank"
+                            class="btn-download" data-es="Descargar (45 MB)" data-en="Download (45 MB)"
+                            data-pt="Baixar (45 MB)">Descargar</a>
+                    </div>
+                    <div class="download-card">
+                        <div class="download-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3 data-es="Cliente del Juego (opcion 3)" data-en="Game Client (option 3)"
+                            data-pt="Cliente do Jogo (opção 3)">Cliente del Juego (opcion 3)</h3>
+                        <p data-es="Calculadora de stats y herramientas útiles"
+                            data-en="Stats calculator and useful tools"
+                            data-pt="Calculadora de stats e ferramentas úteis">Calculadora de stats y herramientas
+                            útiles</p>
+                        <a href="https://www.mediafire.com/file/vndf183ovxxtle8/L2Gae_Cliente_Completo.zip/file"
+                            target="_blank" class="btn-download" data-es="Descargar (6.29 GB)"
+                            data-en="Download (6.29 GB)" data-pt="Baixar (6.29 GB)">Descargar</a>
+                    </div>
+                </div>
+
+                <!-- Instrucciones de Instalación -->
+                <div class="download-instructions" style="margin-top: 60px;">
+                    <h3 class="download-instructions-title" data-es="Instrucciones de Instalación" data-en="Installation Instructions"
+                        data-pt="Instruções de Instalação">Instrucciones de Instalación</h3>
+                    
+                    <div class="instructions-content">
+                        <div class="instruction-video">
+                            <iframe src="https://www.youtube.com/embed/FN7Osaacfgk" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        
+                        <div class="instruction-steps">
+                            <div class="instruction-step">
+                                <div class="step-icon">1</div>
+                                <p data-es="Una vez descargado el juego, descomprímelo completamente en una carpeta de tu elección."
+                                    data-en="Once the game is downloaded, extract it completely into a folder of your choice."
+                                    data-pt="Após baixar o jogo, extraia-o completamente em uma pasta de sua escolha.">Una
+                                    vez descargado el juego, descomprímelo completamente en una carpeta de tu elección.</p>
+                            </div>
+                            <div class="instruction-step">
+                                <div class="step-icon">2</div>
+                                <p data-es="Navega hasta la carpeta 'system' dentro de la carpeta del juego."
+                                    data-en="Navigate to the 'system' folder within the game folder."
+                                    data-pt="Navegue até a pasta 'system' dentro da pasta do jogo.">Navega hasta la carpeta
+                                    'system' dentro de la carpeta del juego.</p>
+                            </div>
+                            <div class="instruction-step">
+                                <div class="step-icon">3</div>
+                                <p data-es="Ejecuta el archivo 'l2.exe' y ¡a jugar!"
+                                    data-en="Run the 'l2.exe' file and start playing!"
+                                    data-pt="Execute o arquivo 'l2.exe' e comece a jogar!">Ejecuta el archivo 'l2.exe' y ¡a
+                                    jugar!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="instruction-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <p data-es="💡 Consejo: Asegúrate de ejecutar el juego como administrador si experimentas problemas de compatibilidad."
+                                data-en="💡 Tip: Make sure to run the game as administrator if you experience compatibility issues."
+                                data-pt="💡 Dica: Certifique-se de executar o jogo como administrador se tiver problemas de compatibilidade.">
+                                💡 Consejo: Asegúrate de ejecutar el juego como administrador si experimentas problemas de
+                                compatibilidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donations Section -->
+        <section id="donaciones" class="section donations-section">
+            <div class="container">
+                <h2 class="section-title" data-es="Donaciones" data-en="Donations" data-pt="Doações">Donaciones</h2>
+                <div class="donation-content">
+                    <div class="donation-text">
+                        <h3 data-es="¡Colabora con el servidor y gana recompensas!"
+                            data-en="Collaborate with the server and earn rewards!"
+                            data-pt="Colabore com o servidor e ganhe recompensas!">¡Colabora con el servidor y gana
+                            recompensas!</h3>
+
+                        <div class="donation-process">
+                            <h4 data-es="¿Como Donar?" data-en="How to Donate?" data-pt="Como Doar?">¿Como Donar?</h4>
+
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <p data-es="Presionar el boton Donar Aquí." data-en="Press the Donate Here button."
+                                    data-pt="Pressione o botão Doar Aqui.">Presionar el boton Donar Aquí.</p>
+                            </div>
+
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <p data-es="El botón te dirigirá al Discord del servidor, redirigiendote al perfil del GM."
+                                    data-en="The button will direct you to the server's Discord, redirecting you to the GM's profile."
+                                    data-pt="O botão o direcionará ao Discord do servidor, redirecionando-o ao perfil do GM.">
+                                    El botón te dirigirá al Discord del servidor, redirigiendote al perfil del GM.</p>
+                            </div>
+
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <p data-es="Mediante el chat solicita tu donación a realizar según los valores señalados en la página."
+                                    data-en="Through the chat request your donation to be made according to the values indicated on the page."
+                                    data-pt="Através do chat solicite sua doação a ser feita de acordo com os valores indicados na página.">
+                                    Mediante el chat solicita tu donación a realizar según los valores señalados en la
+                                    página.</p>
+                            </div>
+
+                            <div class="process-step">
+                                <div class="step-number">4</div>
+                                <p data-es="Enviar comprobante de transferencia al chat del GM con el nombre del Personaje en donde se realizará la entrega de la donación."
+                                    data-en="Send transfer receipt to GM's chat with the Character name where the donation will be delivered."
+                                    data-pt="Envie comprovante de transferência para o chat do GM com o nome do Personagem onde a doação será entregue.">
+                                    Enviar comprobante de transferencia al chat del GM con el nombre del Personaje en
+                                    donde se realizará la entrega de la donación.</p>
+                            </div>
+
+                            <div class="process-step">
+                                <div class="step-number">5</div>
+                                <p data-es="En un plazo de 24hrs se realizará la entrega de las Donate Coin."
+                                    data-en="Within 24 hours the Donate Coin delivery will be made."
+                                    data-pt="Em um prazo de 24 horas será realizada a entrega das Donate Coin.">En un
+                                    plazo de 24hrs se realizará la entrega de las Donate Coin.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="donation-tables">
+                        <h4 data-es="Tablas de Conversión" data-en="Conversion Tables" data-pt="Tabelas de Conversão">
+                            Tablas de Conversión</h4>
+
+                        <div class="currency-table">
+                            <h5 data-es="Pesos Argentinos" data-en="Argentine Pesos" data-pt="Pesos Argentinos">Pesos
+                                Argentinos</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th data-es="Pesos" data-en="Pesos" data-pt="Pesos">Pesos</th>
+                                        <th data-es="Donate Coin" data-en="Donate Coin" data-pt="Donate Coin">Donate
+                                            Coin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>15.000</td>
+                                        <td>1.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>30.000</td>
+                                        <td>2.200</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>45.000</td>
+                                        <td>3.500</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="currency-table">
+                            <h5 data-es="Dólares" data-en="Dollars" data-pt="Dólares">Dólares</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th data-es="Dólares" data-en="Dollars" data-pt="Dólares">Dólares</th>
+                                        <th data-es="Donate Coin" data-en="Donate Coin" data-pt="Donate Coin">Donate
+                                            Coin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>10</td>
+                                        <td>1.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>15</td>
+                                        <td>1.550</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>20</td>
+                                        <td>2.200</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>30</td>
+                                        <td>3.500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>40</td>
+                                        <td>4.800</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>50</td>
+                                        <td>6.000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="currency-table">
+                            <h5 data-es="Pesos Chilenos" data-en="Chilean Pesos" data-pt="Pesos Chilenos">Pesos Chilenos
+                            </h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th data-es="Pesos" data-en="Pesos" data-pt="Pesos">Pesos</th>
+                                        <th data-es="Donate Coin" data-en="Donate Coin" data-pt="Donate Coin">Donate
+                                            Coin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>10.000</td>
+                                        <td>1.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>15.000</td>
+                                        <td>1.550</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>20.000</td>
+                                        <td>2.200</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>30.000</td>
+                                        <td>3.500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>40.000</td>
+                                        <td>4.800</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>50.000</td>
+                                        <td>6.000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="donation-button-container">
+                        <a type="button" class="btn my-4" href="discord://-/users/654088420976492545"
+                            onclick="setTimeout(function(){ window.open('https://discord.com/users/654088420976492545', '_blank'); }, 500);"
+                            data-i18n="donate">Donar Aquí</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Footer Logo Section -->
+                <div class="footer-logo-section">
+                    <div class="footer-logo">
+                        <img src="img/Logo.png" alt="L2GAE Logo">
+                    </div>
+                    <p class="footer-description" data-es="Servidor Lineage 2 Interlude con rates balanceados y una comunidad activa."
+                        data-en="Lineage 2 Interlude server with balanced rates and an active community."
+                        data-pt="Servidor Lineage 2 Interlude com rates balanceados e uma comunidade ativa.">Servidor
+                        Lineage 2 Interlude con rates balanceados y una comunidad activa.</p>
+                    <div class="footer-social">
+                        <a href="https://discord.gg/BmN95wjH6g" target="_blank" class="footer-social-link discord"
+                            aria-label="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="https://www.facebook.com/L2GaE" target="_blank" class="footer-social-link facebook"
+                            aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/l2gae/" target="_blank" class="footer-social-link instagram"
+                            aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@l2GaE" target="_blank" class="footer-social-link youtube"
+                            aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@l2gae" target="_blank" class="footer-social-link tiktok"
+                            aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4 data-es="Enlaces Rápidos" data-en="Quick Links" data-pt="Links Rápidos">Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#" data-es="Inicio" data-en="Home" data-pt="Início">Inicio</a></li>
+                        <li><a href="#streamer" data-es="Streamers" data-en="Streamers" data-pt="Streamers">Streamers</a></li>
+                        <li><a href="#eventos" data-es="Eventos" data-en="Events" data-pt="Eventos">Eventos</a></li>
+                        <li><a href="#informacion" data-es="Información" data-en="Information"
+                                data-pt="Informação">Información</a></li>
+                        <li><a href="#descargas" data-es="Descargas" data-en="Downloads"
+                                data-pt="Downloads">Descargas</a></li>
+                        <li><a href="#donaciones" data-es="Donaciones" data-en="Donations"
+                                data-pt="Doações">Donaciones</a></li>
+                    </ul>
+                </div>
+                
+            
+                
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h4 data-es="Contacto" data-en="Contact" data-pt="Contato">Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:admin@l2gae.com">lineage2gae@gmail.com</a></li>
+                        <li><i class="fab fa-discord"></i> <a href="https://discord.gg/BmN95wjH6g" target="_blank">Discord Server</a></li>
+                        <li><i class="fas fa-globe"></i> <a href="#" target="_blank">www.l2gae.com</a></li>
+                        <li><i class="fas fa-headset"></i> <span data-es="Soporte 24/7" data-en="24/7 Support" data-pt="Suporte 24/7">Soporte 24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 <strong>L2GAE</strong>. <span data-es="Todos los derechos reservados." data-en="All rights reserved."
+                            data-pt="Todos os direitos reservados.">Todos los derechos reservados.</span></p>
+                    <p class="footer-credits">
+                        <span data-es="Desarrollado con" data-en="Developed with" data-pt="Desenvolvido com">Desarrollado con</span>
+                        <i class="fas fa-heart"></i>
+                        <span data-es="para la comunidad" data-en="for the community" data-pt="para a comunidade">para la comunidad</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Media Buttons -->
+    <div class="floating-social">
+        <a href="https://discord.gg/BmN95wjH6g" target="_blank" class="floating-social-btn discord"
+            data-tooltip="Discord">
+            <i class="fab fa-discord"></i>
+        </a>
+        <a href="https://www.facebook.com/L2GaE" target="_blank" class="floating-social-btn facebook"
+            data-tooltip="Facebook">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/l2gae/" target="_blank" class="floating-social-btn instagram"
+            data-tooltip="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/@l2GaE" target="_blank" class="floating-social-btn youtube"
+            data-tooltip="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.tiktok.com/@l2gae" target="_blank" class="floating-social-btn tiktok"
+            data-tooltip="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
+
+    <!-- Floating Admin Button -->
+    <div class="floating-admin">
+        <a href="admin-login.html" target="_blank" class="floating-admin-btn" data-tooltip="Panel de Administración">
+            <i class="fas fa-cog"></i>
+        </a>
+    </div>
+
+
+    <script src="js/script.js"></script>
+    <script src="js/modal-cache-fix.js"></script>
+    <script type="module" src="js/events-loader.js"></script>
+    <script type="module" src="js/streamers-loader.js"></script>
+    <script type="module" src="js/info-cards-loader.js"></script>
+    <script type="module" src="js/downloads-loader.js"></script>
+    
+    <!-- Background Music Script -->
+    <script>
+        // Función para reproducir música
+        function playBackgroundMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            if (audio) {
+                audio.volume = 0.02; // 2% del volumen para música de fondo muy baja
+                audio.play().then(() => {
+                    console.log('✅ Música iniciada: Dion (Volumen: 2%)');
+                }).catch((error) => {
+                    console.log('⚠️ Error al reproducir música:', error.message);
+                });
+            }
+        }
+
+        // Función para cerrar el modal de bienvenida
+        function closeWelcomeModal() {
+            const welcomeModal = document.getElementById('welcomeModal');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (welcomeModal && mainContent) {
+                // Reproducir música cuando se cierre el modal
+                playBackgroundMusic();
+                
+                // Ocultar modal con animación
+                welcomeModal.style.opacity = '0';
+                welcomeModal.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    welcomeModal.style.display = 'none';
+                    mainContent.classList.remove('main-content-hidden');
+                    mainContent.classList.add('main-content-visible');
+                    console.log('✅ Modal de bienvenida cerrado, contenido principal visible');
+                }, 300);
+            }
+        }
+
+        // Event listeners cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎵 DOM cargado, modal de bienvenida listo');
+            
+            // Configurar el botón de ingresar
+            const enterButton = document.getElementById('enterButton');
+            if (enterButton) {
+                enterButton.addEventListener('click', closeWelcomeModal);
+                console.log('✅ Botón de ingresar configurado');
+            }
+            
+            // También permitir cerrar con tecla Enter
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    closeWelcomeModal();
+                }
+            });
+        });
+    </script>
+</div> <!-- End of mainContent -->
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+
+</html>
